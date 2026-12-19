@@ -1,0 +1,18 @@
+TEST T01 — NORMAL INPUT
+Input rows: 525
+Exact duplicate rows removed: 25
+Deduplicated rows: 500
+Accepted rows: 483
+Quarantined rows: 17
+Reconciliation: 483 + 17 = 500
+Result: PASS
+
+TEST T02 — MISSING / EMPTY INPUT
+Expected: raise ValueError before writing output.
+Observed: clean_frame(pd.DataFrame()) raises ValueError('Input data is missing or empty.').
+Result: PASS
+Observed: PASS: Input data is missing or empty.
+TEST T03 — CONSTRAINT VIOLATION
+Expected: missing unit_price or invalid date is excluded from clean output.
+Observed: PASS: 0 clean, 1 quarantined; reason=missing_unit_price
+Result: PASS

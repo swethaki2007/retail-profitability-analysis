@@ -1,0 +1,12 @@
+metric,value,details
+Input rows,525,Rows read from source CSV.
+Exact duplicate rows removed,25,Exact full-row duplicates removed; first copy retained.
+Rows after deduplication,500,Distinct records retained for screening.
+Invalid dates,10,Strictly parsed dates; invalid values quarantined.
+Missing unit_price,8,Missing prices quarantined; no imputation.
+Quarantined rows,17,Union of invalid-date and missing-price rows; overlap counted once.
+Accepted clean rows,483,Valid dates and non-missing unit_price.
+Reconciliation,483 + 17 = 500,Accepted + quarantined = deduplicated rows.
+Non-returned gross sales,699180.0,Quantity × unit_price for non-returned accepted records.
+Non-returned cost of goods sold,454517.12,Quantity × unit_cost for non-returned accepted records.
+Non-returned gross profit,244662.88,Gross sales less cost of goods sold.

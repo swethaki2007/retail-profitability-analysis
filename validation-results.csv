@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Process supplied CSV; remove exact duplicates; quarantine invalid dates/missing prices; accepted + quarantined = deduplicated rows.,PASS: 525 input rows; 25 exact duplicates removed; 483 accepted; 17 quarantined; 500 = 500.,PASS,outputs/quality-log.csv; evidence/validation-test-log.txt
+T02,Missing or empty input,Stop with a clear error and do not create a misleading output.,PASS: Input data is missing or empty.,PASS,src/clean_retail.py; evidence/validation-test-log.txt
+T03,Constraint violation,A record with missing unit_price or invalid date must not enter the clean output.,"PASS: 0 clean, 1 quarantined; reason=missing_unit_price",PASS,outputs/quarantined-records.csv; src/clean_retail.py; evidence/validation-test-log.txt
